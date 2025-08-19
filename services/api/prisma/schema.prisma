@@ -1,0 +1,106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  email              String   @unique
+  passwordHash       String
+  name               String?
+  birthdate          DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  profiles           Profile[]
+  sessions           Session[]
+  ritualCompletions  RitualCompletion[]
+}
+
+model Profile {
+  id                String   @id @default(cuid())
+  user              User     @relation(fields: [userId], references: [id])
+  userId            String
+  intentionPrefs    Json // array of tags/keywords
+  createdAt         DateTime @default(now())
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  user         User     @relation(fields: [userId], references: [id])
+  userId       String
+  token        String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  title         String
+  description   String
+  shopSource    ShopSource
+  shopProductId String   // external ID from Shopify/Vinted/etc.
+  qrCode        QRCode?
+  rituals       Ritual[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+enum ShopSource {
+  SHOPIFY
+  VINTED
+  FACEBOOK_SHOP
+  INSTAGRAM_MARKET
+}
+
+model QRCode {
+  id          String  @id @default(cuid())
+  code        String  @unique
+  product     Product @relation(fields: [productId], references: [id])
+  productId   String  @unique
+  createdAt   DateTime @default(now())
+}
+
+model Ritual {
+  id             String   @id @default(cuid())
+  title          String
+  type           RitualType
+  description    String
+  steps          Json     // interactive steps, timers, etc.
+  audioUrl       String?
+  product        Product? @relation(fields: [productId], references: [id])
+  productId      String?
+  isPreReceipt   Boolean  @default(false)
+  isPostReceipt  Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  completions    RitualCompletion[]
+}
+
+enum RitualType {
+  MEDITATION
+  INTENTION
+  JOURNALING
+  MANTRA
+}
+
+model RitualCompletion {
+  id         String   @id @default(cuid())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String
+  ritual     Ritual   @relation(fields: [ritualId], references: [id])
+  ritualId   String
+  completedAt DateTime @default(now())
+  note       String?
+}
+

@@ -1,0 +1,31 @@
+{
+  "name": "@apps/admin",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rradev24/L-AURAV1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rradev24/L-AURAV1/issues"
+  },
+  "homepage": "https://github.com/rradev24/L-AURAV1#readme",
+  "private": "true",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "apps/*"
+  ]
+}
