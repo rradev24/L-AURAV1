@@ -1,2 +1,1 @@
-# L-AURAV1
-Mobile App Specification – Esoteric Necklace Experience
+# Esoteric Necklace Experience\nMonorepo containing mobile app (Expo), backend API (Express+Prisma), and admin panel (Next.js).
